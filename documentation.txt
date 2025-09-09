@@ -1,0 +1,185 @@
+Here’s a clear **documentation** for your Hangman game code, explaining its purpose, structure, logic, and usage. You can use this as a project report or attach it with your code.
+
+---
+
+# **Hangman Game Documentation**
+
+## **1. Introduction**
+
+This project is a simple **Hangman game** built using **Python** and the **Pygame library**.
+The game randomly selects a word from a text file (`words.txt`) and challenges the player to guess the word.
+The player types a word as input, and if it is correct, they win. Otherwise, the number of remaining guesses decreases. A sequence of images shows the "hangman" being drawn as lives decrease.
+
+---
+
+## **2. Features**
+
+* Random word selection from a text file.
+* Graphical interface using **Pygame**.
+* Real-time user input via the keyboard.
+* A visual "execution platform" background.
+* Hangman character progressively appears with each incorrect guess.
+* Game-over states: **Win** or **Lose**, with messages displayed.
+
+---
+
+## **3. Requirements**
+
+* **Python 3.x**
+* **Pygame library** (`pip install pygame`)
+* A text file `words.txt` containing words (comma-separated). Example:
+
+  ```
+  APPLE, BANANA, ORANGE, MANGO, WATERMELON
+  ```
+* Images:
+
+  * `execution platform 2.png` (background)
+  * `image1.jpg` to `image7.jpeg` (hangman stages)
+
+---
+
+## **4. Code Explanation**
+
+### **4.1 Word Selection**
+
+```python
+def choosing(some_list):
+    index = random.randint(0, len(some_list)+1)
+    word_required = words[index]
+    return word_required, len(word_required)
+```
+
+* Randomly picks a word from the word list.
+* Returns the word and its length.
+  ⚠️ **Note:** `random.randint(0, len(some_list)+1)` should be `random.randint(0, len(some_list)-1)` to avoid `IndexError`.
+
+---
+
+### **4.2 Pygame Setup**
+
+```python
+pygame.init()
+display_screen = pygame.display.set_mode((680,536))
+font = pygame.font.SysFont(None, 55)
+```
+
+* Initializes the Pygame window.
+* Screen size is set to **680×536** pixels.
+* Font size is **55** for displaying text.
+
+---
+
+### **4.3 Game Variables**
+
+* `number_of_guesses = 7` → Player has 7 lives.
+* `user_input = ""` → Stores current typed guess.
+* `game_over = False` → Flag to check game end.
+* `result_message = ""` → Displays win/loss message.
+
+---
+
+### **4.4 Event Handling**
+
+```python
+if event.type == pygame.KEYDOWN and not game_over:
+    if event.key == pygame.K_RETURN:  # when Enter is pressed
+        ...
+    elif event.key == pygame.K_BACKSPACE:
+        user_input = user_input[:-1]
+    else:
+        if event.unicode.isalpha():
+            user_input += event.unicode.upper()
+```
+
+* Captures **keyboard input**:
+
+  * **Enter**: Submit guess.
+  * **Backspace**: Delete last character.
+  * **Alphabets**: Add to user input.
+
+---
+
+### **4.5 Game Logic**
+
+* If the guessed word matches the chosen word → **Win**.
+* If incorrect → reduce lives by 1.
+* If lives reach 0 → **Lose**.
+
+---
+
+### **4.6 Rendering (Drawing on Screen)**
+
+```python
+lives_text = font.render(f"Lives left: {number_of_guesses}", True, (245,245,220))
+hint_text = font.render(
+    str(word_to_guess[0]) + " _ " * (length_of_word - 2) + str(word_to_guess[-1]),
+    True,
+    (245,245,220),
+)
+input_text = font.render("Your guessed word: " + user_input, True, (245,245,220))
+```
+
+* Displays:
+
+  * Number of lives left.
+  * Word hint (first & last letter visible).
+  * Current typed word.
+
+---
+
+### **4.7 Hangman Images**
+
+```python
+if number_of_guesses==6: display_screen.blit(image1,(0,0))
+elif number_of_guesses==5: display_screen.blit(image2,(0,0))
+...
+elif number_of_guesses==0: display_screen.blit(image7,(0,0))
+```
+
+* Depending on lives left, displays a different hangman stage.
+
+---
+
+### **4.8 Game Over Message**
+
+```python
+if game_over:
+    result_text = font.render(result_message, True, (245,245,220))
+    display_screen.blit(result_text, (25, 300))
+```
+
+* Shows **YOU WON!** or **YOU LOST! Word was: ...**
+
+---
+
+## **5. How to Play**
+
+1. Run the program.
+2. A random word is chosen (only the first and last letter are revealed).
+3. Type your guess using the keyboard.
+4. Press **Enter** to submit your guess.
+5. If correct → **You Win!** 🎉
+6. If wrong → You lose one life, and the hangman image progresses.
+7. If lives reach zero → **Game Over!**
+
+---
+
+## **6. Possible Improvements**
+
+* Allow guessing **letters** (classic Hangman) instead of full words.
+* Add a restart button instead of quitting and restarting the script.
+* Improve word selection function (`randint` fix).
+* Add background music and sound effects for win/lose.
+* Display already tried guesses.
+* Enhance UI with better fonts and animations.
+
+---
+
+## **7. Conclusion**
+
+This Hangman game demonstrates how to combine **Python logic** with **Pygame graphics** to create an interactive word-guessing game. It can be extended further with more features like multiple difficulty levels, improved graphics, and better user interactions.
+
+---
+
+Do you want me to also **fix and clean the code** (like the `random.randint` bug and screen flickering issue), so you get a stable working version alongside this documentation?
